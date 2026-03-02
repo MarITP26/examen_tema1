@@ -87,25 +87,49 @@ function dibujarArbol(x, y) {
 
 /* ================= OBJETO ================= */
 
-function dibujarBalon(x, y) {
+function dibujarBalon(x, y, colorHexagono, colorPentagono) {
 
-    // Círculo principal
+    // ===== CÍRCULO PRINCIPAL =====
     ctx.fillStyle = "white";
     ctx.beginPath();
     ctx.arc(x, y, 50, 0, 2 * Math.PI);
     ctx.fill();
     ctx.stroke();
 
-    // Pentágono central
-    ctx.fillStyle = "black";
+    // ===== PENTÁGONO CENTRAL =====
+    ctx.fillStyle = colorPentagono;
     ctx.beginPath();
-    ctx.moveTo(x, y - 20);
-    ctx.lineTo(x + 20, y - 5);
-    ctx.lineTo(x + 10, y + 20);
-    ctx.lineTo(x - 10, y + 20);
-    ctx.lineTo(x - 20, y - 5);
+    for (let i = 0; i < 5; i++) {
+        let angulo = (Math.PI * 2 / 5) * i - Math.PI / 2;
+        let px = x + 20 * Math.cos(angulo);
+        let py = y + 20 * Math.sin(angulo);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
     ctx.closePath();
     ctx.fill();
+
+    // ===== 5 PENTÁGONOs ALREDEDOR =====
+    for (let j = 0; j < 5; j++) {
+
+        let anguloCentro = (Math.PI * 2 / 5) * j - Math.PI / 2;
+        let cx = x + 35 * Math.cos(anguloCentro);
+        let cy = y + 35 * Math.sin(anguloCentro);
+
+        ctx.fillStyle = colorHexagono;
+        ctx.beginPath();
+
+        for (let i = 0; i < 5; i++) {
+            let angulo = (Math.PI * 2 / 5) * i;
+            let hx = cx + 10 * Math.cos(angulo);
+            let hy = cy + 10 * Math.sin(angulo);
+            if (i === 0) ctx.moveTo(hx, hy);
+            else ctx.lineTo(hx, hy);
+        }
+
+        ctx.closePath();
+        ctx.fill();
+    }
 }
 
 /* ================= ANIMAL ================= */
@@ -150,7 +174,11 @@ dibujarArbol(100, 350);
 dibujarArbol(180, 350);
 
 
-dibujarBalon(300, 370);
+// Balón 1
+dibujarBalon(280, 370, "black", "black");
+
+// Segundo balón 
+dibujarBalon(400, 370, "red", "red");
 
 
 dibujarPerro(420, 330);
